@@ -1,6 +1,4 @@
-
-
-
+from colorama import Fore, Style
 
 def crear_matriz_vacia() -> list:
     matriz = []
@@ -94,7 +92,7 @@ def actualizar_estadisticas(estadisticas: dict, resultado: str) -> dict:
 
 def mostrar_estadisticas(estadisticas: dict):
     total = estadisticas["X"] + estadisticas["O"] + estadisticas["Empates"]
-    print("Partidas procesadas:", total)
+    print(Fore.MAGENTA + Style.BRIGHT + "Partidas procesadas:", total)
     print("Gano X:", estadisticas["X"])
     print("Gano O:", estadisticas["O"])
     print("Empates:", estadisticas["Empates"])
@@ -105,13 +103,17 @@ def main():
     archivo = open("partidas.txt", "r")
     matriz = leer_partida(archivo)
     while matriz != None:
+        print(Fore.GREEN+ Style.BRIGHT + "")
         mostrar_matriz(matriz)
+        print("")
         resultado = determinar_resultado(matriz)
         print("Resultado:", resultado)
-        print("")
         estadisticas = actualizar_estadisticas(estadisticas, resultado)
         matriz = leer_partida(archivo)
     archivo.close()
+    print(Fore.CYAN + Style.BRIGHT + "=" * 50)
+    print(Fore.CYAN + Style.BRIGHT + "|        Resultados de Pastidas TA-TE-TI         |")
+    print(Fore.CYAN + Style.BRIGHT + "=" * 50)
     mostrar_estadisticas(estadisticas)
 
 
